@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "id": "daily-reflection-tree-v1",
+    "title": "Daily Reflection Tree",
+    "version": "1.0.0",
+    "description": "Deterministic reflection tree across locus, orientation, and radius."
+  },
+  "startNodeId": "START",
+  "nodes": [
+    {
+      "id": "START",
+      "type": "start",
+      "text": "Good evening. Let us look at your day with honesty and care.",
+      "next": "A1_OPEN"
+    },
+    {
+      "id": "A1_OPEN",
+      "type": "question",
+      "axis": "axis1",
+      "text": "How would you describe your day overall?",
+      "options": [
+        { "label": "Productive", "next": "A1_D1", "signal": "axis1:internal" },
+        { "label": "Mixed", "next": "A1_D1", "signal": "axis1:internal" },
+        { "label": "Tough", "next": "A1_D1", "signal": "axis1:external" },
+        { "label": "Frustrating", "next": "A1_D1", "signal": "axis1:external" }
+      ]
+    },
+    {
+      "id": "A1_D1",
+      "type": "decision",
+      "rules": [
+        {
+          "if": { "answerNodeId": "A1_OPEN", "includes": ["Productive", "Mixed"] },
+          "goto": "A1_Q_AGENCY_HIGH"
+        },
+        {
+          "if": { "answerNodeId": "A1_OPEN", "includes": ["Tough", "Frustrating"] },
+          "goto": "A1_Q_AGENCY_LOW"
+        }
+      ],
+      "defaultNext": "A1_Q_AGENCY_LOW"
+    },
+    {
+      "id": "A1_Q_AGENCY_HIGH",
+      "type": "question",
+      "axis": "axis1",
+      "text": "You said '{answers.A1_OPEN}'. When things went well, what mattered most?",
+      "options": [
+        { "label": "I prepared well", "next": "A1_Q_CONTROL_HIGH", "signal": "axis1:internal" },
+        { "label": "I adapted quickly", "next": "A1_Q_CONTROL_HIGH", "signal": "axis1:internal" },
+        { "label": "Others carried me", "next": "A1_Q_CONTROL_HIGH", "signal": "axis1:external" },
+        { "label": "It was mostly luck", "next": "A1_Q_CONTROL_HIGH", "signal": "axis1:external" }
+      ]
+    },
+    {
+      "id": "A1_Q_AGENCY_LOW",
+      "type": "question",
+      "axis": "axis1",
+      "text": "You said '{answers.A1_OPEN}'. When things got difficult, what was your first instinct?",
+      "options": [
+        { "label": "Find what I can control", "next": "A1_Q_CONTROL_LOW", "signal": "axis1:internal" },
+        { "label": "Ask for help and re-plan", "next": "A1_Q_CONTROL_LOW", "signal": "axis1:internal" },
+        { "label": "Wait for someone to fix it", "next": "A1_Q_CONTROL_LOW", "signal": "axis1:external" },
+        { "label": "Feel stuck and replay the problem", "next": "A1_Q_CONTROL_LOW", "signal": "axis1:external" }
+      ]
+    },
+    {
+      "id": "A1_Q_CONTROL_HIGH",
+      "type": "question",
+      "axis": "axis1",
+      "text": "In one moment that mattered, your strongest move was:",
+      "options": [
+        { "label": "Take ownership and decide", "next": "A1_D2", "signal": "axis1:internal" },
+        { "label": "Experiment with a new approach", "next": "A1_D2", "signal": "axis1:internal" },
+        { "label": "Wait for conditions to improve", "next": "A1_D2", "signal": "axis1:external" },
+        { "label": "Escalate and disengage", "next": "A1_D2", "signal": "axis1:external" }
+      ]
+    },
+    {
+      "id": "A1_Q_CONTROL_LOW",
+      "type": "question",
+      "axis": "axis1",
+      "text": "Pick the closest statement from today:",
+      "options": [
+        { "label": "I found one decision I could make", "next": "A1_D2", "signal": "axis1:internal" },
+        { "label": "I adjusted my approach mid-way", "next": "A1_D2", "signal": "axis1:internal" },
+        { "label": "I mainly reacted to events", "next": "A1_D2", "signal": "axis1:external" },
+        { "label": "I waited for direction", "next": "A1_D2", "signal": "axis1:external" }
+      ]
+    },
+    {
+      "id": "A1_D2",
+      "type": "decision",
+      "rules": [
+        {
+          "if": { "dominantEquals": { "axis": "axis1", "value": "internal" } },
+          "goto": "A1_R_INTERNAL"
+        },
+        {
+          "if": { "dominantEquals": { "axis": "axis1", "value": "external" } },
+          "goto": "A1_R_EXTERNAL"
+        }
+      ],
+      "defaultNext": "A1_R_BALANCED"
+    },
+    {
+      "id": "A1_R_INTERNAL",
+      "type": "reflection",
+      "text": "You showed agency today. Even with pressure, you kept choosing your response.",
+      "next": "B12_INT"
+    },
+    {
+      "id": "A1_R_EXTERNAL",
+      "type": "reflection",
+      "text": "Today felt driven by external forces. Still, your next small choice can reopen control.",
+      "next": "B12_EXT"
+    },
+    {
+      "id": "A1_R_BALANCED",
+      "type": "reflection",
+      "text": "You moved between control and reaction today. Awareness of that pattern is useful agency.",
+      "next": "B12_BAL"
+    },
+    {
+      "id": "B12_INT",
+      "type": "bridge",
+      "text": "You noticed your agency. Now shift to contribution: what did you give today?",
+      "next": "A2_OPEN"
+    },
+    {
+      "id": "B12_EXT",
+      "type": "bridge",
+      "text": "Before closing the day, shift from events to contribution: what did you give today?",
+      "next": "A2_OPEN"
+    },
+    {
+      "id": "B12_BAL",
+      "type": "bridge",
+      "text": "Now move from agency to contribution and examine how you showed up for others.",
+      "next": "A2_OPEN"
+    },
+    {
+      "id": "A2_OPEN",
+      "type": "question",
+      "axis": "axis2",
+      "text": "Think about one interaction today. Which best fits?",
+      "options": [
+        { "label": "I helped someone beyond my role", "next": "A2_D1", "signal": "axis2:contribution" },
+        { "label": "I shared useful knowledge", "next": "A2_D1", "signal": "axis2:contribution" },
+        { "label": "I felt overlooked", "next": "A2_D1", "signal": "axis2:entitlement" },
+        { "label": "I expected more support than I got", "next": "A2_D1", "signal": "axis2:entitlement" }
+      ]
+    },
+    {
+      "id": "A2_D1",
+      "type": "decision",
+      "rules": [
+        {
+          "if": {
+            "answerNodeId": "A2_OPEN",
+            "includes": ["I helped someone beyond my role", "I shared useful knowledge"]
+          },
+          "goto": "A2_Q_GIVE"
+        },
+        {
+          "if": {
+            "answerNodeId": "A2_OPEN",
+            "includes": ["I felt overlooked", "I expected more support than I got"]
+          },
+          "goto": "A2_Q_EXPECT"
+        }
+      ],
+      "defaultNext": "A2_Q_EXPECT"
+    },
+    {
+      "id": "A2_Q_GIVE",
+      "type": "question",
+      "axis": "axis2",
+      "text": "What motivated that contribution most?",
+      "options": [
+        { "label": "Team progress mattered", "next": "A2_D2", "signal": "axis2:contribution" },
+        { "label": "Someone needed quick support", "next": "A2_D2", "signal": "axis2:contribution" },
+        { "label": "I hoped for recognition", "next": "A2_D2", "signal": "axis2:entitlement" },
+        { "label": "I wanted to avoid criticism", "next": "A2_D2", "signal": "axis2:entitlement" }
+      ]
+    },
+    {
+      "id": "A2_Q_EXPECT",
+      "type": "question",
+      "axis": "axis2",
+      "text": "When you felt unsupported, what did you do next?",
+      "options": [
+        { "label": "I clarified what help was needed", "next": "A2_D2", "signal": "axis2:contribution" },
+        { "label": "I offered trade-off support first", "next": "A2_D2", "signal": "axis2:contribution" },
+        { "label": "I kept score silently", "next": "A2_D2", "signal": "axis2:entitlement" },
+        { "label": "I disengaged from extra effort", "next": "A2_D2", "signal": "axis2:entitlement" }
+      ]
+    },
+    {
+      "id": "A2_D2",
+      "type": "decision",
+      "rules": [
+        {
+          "if": { "dominantEquals": { "axis": "axis2", "value": "contribution" } },
+          "goto": "A2_R_CONTRIB"
+        },
+        {
+          "if": { "dominantEquals": { "axis": "axis2", "value": "entitlement" } },
+          "goto": "A2_R_ENTITLE"
+        }
+      ],
+      "defaultNext": "A2_R_BALANCED"
+    },
+    {
+      "id": "A2_R_CONTRIB",
+      "type": "reflection",
+      "text": "You leaned toward contribution. Giving first often creates the support we hope to receive.",
+      "next": "B23_CONTRIB"
+    },
+    {
+      "id": "A2_R_ENTITLE",
+      "type": "reflection",
+      "text": "You leaned toward expectation today. Naming one concrete contribution tomorrow can reset the loop.",
+      "next": "B23_ENTITLE"
+    },
+    {
+      "id": "A2_R_BALANCED",
+      "type": "reflection",
+      "text": "You moved between giving and expecting. That tension is normal and workable.",
+      "next": "B23_BAL"
+    },
+    {
+      "id": "B23_CONTRIB",
+      "type": "bridge",
+      "text": "From contribution, widen the frame: who else was impacted by your day?",
+      "next": "A3_OPEN"
+    },
+    {
+      "id": "B23_ENTITLE",
+      "type": "bridge",
+      "text": "From expectation, widen the frame: who else carried weight today?",
+      "next": "A3_OPEN"
+    },
+    {
+      "id": "B23_BAL",
+      "type": "bridge",
+      "text": "Now move from exchange to perspective: who else matters in this story?",
+      "next": "A3_OPEN"
+    },
+    {
+      "id": "A3_OPEN",
+      "type": "question",
+      "axis": "axis3",
+      "text": "When you think about today's hardest moment, who comes to mind first?",
+      "options": [
+        { "label": "Only me", "next": "A3_D1", "signal": "axis3:self" },
+        { "label": "My immediate team", "next": "A3_D1", "signal": "axis3:other" },
+        { "label": "A colleague who was struggling", "next": "A3_D1", "signal": "axis3:other" },
+        { "label": "The customer or learner", "next": "A3_D1", "signal": "axis3:other" }
+      ]
+    },
+    {
+      "id": "A3_D1",
+      "type": "decision",
+      "rules": [
+        { "if": { "answerNodeId": "A3_OPEN", "includes": ["Only me"] }, "goto": "A3_Q_NARROW" },
+        {
+          "if": {
+            "answerNodeId": "A3_OPEN",
+            "includes": ["My immediate team", "A colleague who was struggling", "The customer or learner"]
+          },
+          "goto": "A3_Q_WIDE"
+        }
+      ],
+      "defaultNext": "A3_Q_NARROW"
+    },
+    {
+      "id": "A3_Q_WIDE",
+      "type": "question",
+      "axis": "axis3",
+      "text": "Which outward impact best describes your day?",
+      "options": [
+        { "label": "I reduced friction for someone else", "next": "A3_D2", "signal": "axis3:other" },
+        { "label": "I clarified work that helped the team", "next": "A3_D2", "signal": "axis3:other" },
+        { "label": "I stayed focused only on my backlog", "next": "A3_D2", "signal": "axis3:self" },
+        { "label": "I protected my time and ignored wider needs", "next": "A3_D2", "signal": "axis3:self" }
+      ]
+    },
+    {
+      "id": "A3_Q_NARROW",
+      "type": "question",
+      "axis": "axis3",
+      "text": "What would widen your radius tomorrow?",
+      "options": [
+        { "label": "Ask one colleague what they need", "next": "A3_D2", "signal": "axis3:other" },
+        { "label": "Connect task progress to customer value", "next": "A3_D2", "signal": "axis3:other" },
+        { "label": "Keep my head down and finish mine only", "next": "A3_D2", "signal": "axis3:self" },
+        { "label": "Avoid extra context to stay safe", "next": "A3_D2", "signal": "axis3:self" }
+      ]
+    },
+    {
+      "id": "A3_D2",
+      "type": "decision",
+      "rules": [
+        {
+          "if": { "dominantEquals": { "axis": "axis3", "value": "other" } },
+          "goto": "A3_R_WIDE"
+        },
+        {
+          "if": { "dominantEquals": { "axis": "axis3", "value": "self" } },
+          "goto": "A3_R_NARROW"
+        }
+      ],
+      "defaultNext": "A3_R_BALANCED"
+    },
+    {
+      "id": "A3_R_WIDE",
+      "type": "reflection",
+      "text": "You widened your radius beyond self. Meaning often grows when attention moves outward.",
+      "next": "SUMMARY"
+    },
+    {
+      "id": "A3_R_NARROW",
+      "type": "reflection",
+      "text": "Your focus stayed narrow today. One deliberate outward act tomorrow can reduce stress and increase meaning.",
+      "next": "SUMMARY"
+    },
+    {
+      "id": "A3_R_BALANCED",
+      "type": "reflection",
+      "text": "You moved between self-focus and wider concern. That flexibility can become intentional practice.",
+      "next": "SUMMARY"
+    },
+    {
+      "id": "SUMMARY",
+      "type": "summary",
+      "text": "Today you leaned {axis1.dominant} on agency, {axis2.dominant} on contribution, and {axis3.dominant} on radius. You described your day as '{answers.A1_OPEN}' and your key interaction as '{answers.A2_OPEN}'. Carry one intentional step into tomorrow.",
+      "next": "END"
+    },
+    {
+      "id": "END",
+      "type": "end",
+      "text": "Reflection saved. See you tomorrow."
+    }
+  ]
+}

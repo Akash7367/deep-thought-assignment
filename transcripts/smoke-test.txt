@@ -1,0 +1,34 @@
+[START] START: Good evening. Let us look at your day with honesty and care.
+[QUESTION] A1_OPEN: How would you describe your day overall?
+  -> ANSWER: Productive
+[DECISION] A1_D1: 
+  -> ROUTE TO: A1_Q_AGENCY_HIGH
+[QUESTION] A1_Q_AGENCY_HIGH: You said 'Productive'. When things went well, what mattered most?
+  -> ANSWER: I prepared well
+[QUESTION] A1_Q_CONTROL_HIGH: In one moment that mattered, your strongest move was:
+  -> ANSWER: Take ownership and decide
+[DECISION] A1_D2: 
+  -> ROUTE TO: A1_R_INTERNAL
+[REFLECTION] A1_R_INTERNAL: You showed agency today. Even with pressure, you kept choosing your response.
+[BRIDGE] B12_INT: You noticed your agency. Now shift to contribution: what did you give today?
+[QUESTION] A2_OPEN: Think about one interaction today. Which best fits?
+  -> ANSWER: I helped someone beyond my role
+[DECISION] A2_D1: 
+  -> ROUTE TO: A2_Q_GIVE
+[QUESTION] A2_Q_GIVE: What motivated that contribution most?
+  -> ANSWER: Team progress mattered
+[DECISION] A2_D2: 
+  -> ROUTE TO: A2_R_CONTRIB
+[REFLECTION] A2_R_CONTRIB: You leaned toward contribution. Giving first often creates the support we hope to receive.
+[BRIDGE] B23_CONTRIB: From contribution, widen the frame: who else was impacted by your day?
+[QUESTION] A3_OPEN: When you think about today's hardest moment, who comes to mind first?
+  -> ANSWER: The customer or learner
+[DECISION] A3_D1: 
+  -> ROUTE TO: A3_Q_WIDE
+[QUESTION] A3_Q_WIDE: Which outward impact best describes your day?
+  -> ANSWER: I reduced friction for someone else
+[DECISION] A3_D2: 
+  -> ROUTE TO: A3_R_WIDE
+[REFLECTION] A3_R_WIDE: You widened your radius beyond self. Meaning often grows when attention moves outward.
+[SUMMARY] SUMMARY: Today you leaned internal on agency, contribution on contribution, and other on radius. You described your day as 'Productive' and your key interaction as 'I helped someone beyond my role'. Carry one intentional step into tomorrow.
+[END] END: Reflection saved. See you tomorrow.
